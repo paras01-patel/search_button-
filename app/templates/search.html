@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search</title>
+</head>
+<body>
+
+<h2>Search Result</h2>
+
+{% if query %}
+    <p>You searched for: <b>{{ query }}</b></p>
+{% endif %}
+
+{% for product in products %}
+
+    <div style="border:1px solid #ccc;padding:15px;margin:15px;width:300px;">
+
+        <img src="{{ product.image.url }}" width="150">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Category : {{ product.category }}</p>
+
+        <p>Price : ₹{{ product.price }}</p>
+
+        <p>{{ product.description }}</p>
+
+    </div>
+
+{% empty %}
+
+<h3>No Product Found.</h3>
+
+{% endfor %}
+
+</body>
+</html>
